@@ -1,0 +1,14 @@
+
+@if(isTrue){
+
+    <p>control-statement works!</p>
+}
+<button class="btn-outline-success" (click)="toggle(true)"> show </button>
+<button class="btn-outline-success" (click)="toggle(false)"> Hide </button>
+<div>
+    <ul>
+        @for(city of cities; track $index){
+            <li>{{$index}} {{city}}</li>
+        }
+    </ul>
+</div>

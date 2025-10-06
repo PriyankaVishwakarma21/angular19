@@ -1,0 +1,89 @@
+<form #from="ngForm" class="row g-3 needs-validation" novalidate>
+    <div class="col-md-4">
+        <label class="form-label">First name <span class="text-danger">*</span></label>
+        <input type="text" class="form-control" #fname="ngModel" required name="firstName"
+            [(ngModel)]="userObj.firstName">
+        @if(fname.errors?.['required'] && fname.touched && fname.dirty)
+        {
+        <div class="text-danger">
+            <span>This is required</span>
+        </div>
+        }
+    </div>
+    <div class="col-md-4">
+        <label class="form-label">Last name <span class="text-danger">*</span></label>
+        <input type="text" class="form-control" #lname="ngModel" required name="lastName"
+            [(ngModel)]="userObj.lastName">
+        @if(lname.errors?.['required'] && lname.touched && lname.dirty)
+        {
+        <div class="text-danger">
+            <span>This is required</span>
+        </div>
+        }
+    </div>
+    <div class="col-md-4">
+        <label class="form-label">Username <span class="text-danger">*</span></label>
+        <div class="input-group has-validation">
+            <span class="input-group-text" id="inputGroupPrepend">@</span>
+            <input type="text" class="form-control" #uname="ngModel" required name="userName"
+                [(ngModel)]="userObj.userName">
+        </div>
+        @if(uname.errors?.['required'] && uname.touched && uname.dirty)
+        {
+        <div class="text-danger">
+            <span>This is required</span>
+        </div>
+        }
+    </div>
+    <div class="col-md-6">
+        <label class="form-label">City <span class="text-danger">*</span></label>
+        <input type="text" class="form-control" #c="ngModel" required name="city" [(ngModel)]="userObj.city">
+        @if(c.errors?.['required'] && c.touched && c.dirty)
+        {
+        <div class="text-danger">
+            <span>This is required</span>
+        </div>
+        }
+    </div>
+    <div class="col-md-3">
+        <label class="form-label">State <span class="text-danger">*</span></label>
+        <select class="form-select" #s="ngModel" required name="state" [(ngModel)]="userObj.state">
+            <option selected disabled value="">Choose...</option>
+            <option>...</option>
+        </select>
+        @if(s.errors?.['required'] && s.touched && s.dirty)
+        {
+        <div class="text-danger">
+            <span>This is required</span>
+        </div>
+        }
+    </div>
+    <div class="col-md-3">
+        <label class="form-label">Zip <span class="text-danger">*</span></label>
+        <input type="text" class="form-control" #zip="ngModel" required name="zipCode" [(ngModel)]="userObj.zipCode">
+        @if(zip.errors?.['required'] && zip.touched && zip.dirty)
+        {
+        <div class="text-danger">
+            <span>This is required</span>
+        </div>
+        }
+    </div>
+    <div class="col-12">
+        <div class="form-check">
+            <input class="form-check-input" type="checkbox" #terms="ngModel" required name="isTermsAgree"
+                [(ngModel)]="userObj.isTermsAgree">
+            <label class="form-check-label" for="invalidCheck">
+                Agree to terms and conditions
+            </label>
+            @if(terms.errors?.['required'] && terms.touched && terms.dirty)
+            {
+            <div class="text-danger">
+                <span>This is required</span>
+            </div>
+            }
+        </div>
+    </div>
+    <div class="col-12">
+        <button class="btn btn-primary" [disabled]="from.invalid" type="button" (click)="onSave()">Submit form</button>
+    </div>
+</form>

@@ -1,0 +1,11 @@
+<div class="container">
+    <div class="btn-container">
+        <button class="btn" (click)="emitData()">Emit Data</button>
+        <button class="btn" (click)="getData()">Subscribe</button>
+    </div>
+    <div class="text-container">
+        <div class="section">
+           <div *ngFor="let data of myData">{{data}}</div>
+        </div>
+    </div>
+</div>

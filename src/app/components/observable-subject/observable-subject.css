@@ -1,0 +1,15 @@
+.container{
+    display: flex;
+    justify-content: center;
+}
+
+.btn-container{
+}
+
+.btn{
+    border-width: 1px;
+    width: 100px;
+    height: 50px;
+    background-color: black;
+    color: white;
+}
